@@ -1,0 +1,20 @@
+---
+name: miniature-joint-fitting
+description: Identify and precisely fit scanned miniature sockets, seams, wrists, backpack plugs, rifles and hoses using reversible candidate poses, rigid geometry and manual cues.
+---
+
+# Fit the actual cut surface, without deformation
+
+1. Start from the newest user-edited reviewed source. Determine the **actual connector** and counterpart from close-up/manual: differentiate raised boss from hollow center, socket mouth vs floor, coat cut from decoration, glove cuff vs weapon engraving. Record source of evidence, ROI, face-normal direction, major axis/tangent and plausible insertion range. Avoid name-only or symmetry guesses.
+   When learning from a user correction, confirm the edited state was saved. An unchanged disk file is not evidence of their new pose; ask for a save while continuing independent work. Preserve the corrected source and compare saved revisions, using `compare_checkpoints` with `joints` to separate relative fitting changes from common model movement. If the user applied rigid transforms into vertices, `allow_baked_rigid=true` performs read-only registration with exact topology, residual and world-metric checks; it does not reset the baseline or bypass save guards. Do not move the user's other corrected parts back to the agent's pose.
+2. Inspect the two named parts. Use `detect_joints` ONLY if the joint is not obvious. Candidate IDs such as `patch_00` are heuristically ranked planar regions, not evidence of anatomical mating. Prefer reference-confirmed manual 3D anchor frames if available. Geometry fitting must not change mesh or scale.
+3. Use `propose_joint_fit` to align a moving-part patch normal opposing a fixed-part patch normal, surface centers coincident with a controllable gap, and compare twists. It computes proper, rigid absolute world matrices. The solver's area score ranks matching-sized patches; it does **not** rank anatomical correctness or insertion depth. Reject fitting a curved decoration to a flat cut.
+4. Optionally call `rank_fit_proposals` within the verified joint ROI to rank surface closeness, and `refine_rigid_fit` for a bounded no-scale ICP correction after a plausible manual pose is known. Scores can favor wrong decorative surfaces. Use `preview_fits` on up to 4 selected candidates, one or two useful views each. Confirm palm direction, grip/weapon orientation, toes/sole, elbow/knee bend, and joint seating. If necessary perform source-level manual inspection, not repeated full-model render loops. The chosen candidate is not applied until `set_part_transforms` saves a reviewed new `.blend`.
+5. Inspect seat axis and peripheral fit in close-up; `surface_contacts` with ROI and two directions is diagnostic. Small nearest surface distance can hide a gap around an edge; deep penetration can be intended peg insertion or erroneous mesh overlap. Check both outlines and depth. Never automatically minimize distance as a substitute for the true manual pose.
+6. Move connected rifle/pack groups with `transform_group` around verified shared pivot. Reject moving unrelated parts, resizing or reshaping scans. `verify_delivery` and `reference_pose_audit` can check invariants and explicit manual axes, but cannot certify anatomy without actual visual comparison.
+
+Escalate uncertain connectors after two rejected proposals. Preserve compact pose JSON for successful joints; do not recalculate them for every loadout. See `references/scanned-joints.md` for observed Krieg-specific pitfalls; these cues are not universal offsets.
+
+For bags, cases, shell halves and other accessories with a continuous outer silhouette, read [accessory-shells.md](references/accessory-shells.md). Use the visible handle, rim, bottom and seam to establish correspondence before a solver; do not infer assembly from bounding boxes or the largest flat patch.
+
+For visually sensitive weapon or arm poses, compare candidates using the [camera and landmark method](../miniature-reference-planning/references/photo-angle-matching.md). Check a fixed landmark-to-tip offset and a roll cue alongside the joint fit.
