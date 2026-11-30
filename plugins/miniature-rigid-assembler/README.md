@@ -1,4 +1,4 @@
-# Miniature Rigid Assembler v0.3.2
+# Miniature Rigid Assembler v0.3.3
 
 ChatGPT/Codex plugin for manual/reference-guided assembly of scanned tabletop miniatures. Original STL bytes, Blender mesh geometry/topology, dimensions and individual source mesh objects remain unchanged. **Never rescale, remodel or silently fuse pieces.** Uses Blender for local headless rigid transformations. Geometry integrity does not prove anatomical correctness.
 
@@ -65,3 +65,7 @@ blender -b --factory-startup --python tests/blender_regression.py -- .
 ```
 
 Tests include synthetic mesh baseline, uncompromised source file, stationary unselected part, candidate detection and proposal, good/bad manual orientation check, multi-angle contact sheet, non-destructive candidate preview and delivery audit. Only call Blender functionality verified after running the actual regression in the target client.
+
+## Manual photo angle matching
+
+Match the camera to fixed body landmarks before comparing weapon tip height and grip-to-tip angle. Check roll, joint seating, and clearance in a second view. After correcting a pose, regenerate and verify the print STL and render. See the [camera-matching guide](skills/miniature-reference-planning/references/photo-angle-matching.md).

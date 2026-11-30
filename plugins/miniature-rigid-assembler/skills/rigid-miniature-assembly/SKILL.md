@@ -7,7 +7,7 @@ description: Assemble multipart scanned tabletop miniatures against a user manua
 
 ## Hard rules
 
-Use ONLY source scanned parts; never create, delete, remesh, deform, decimate, join, Boolean, apply scale, mirror, edit vertices, or modify original STL bytes in the editable assembly. Every assembly movement is an object-level **proper rotation + translation only**. Keep source meshes separate in the editable assembly. For the final figure folder and its derived print STL, use [miniature-delivery](../miniature-delivery/SKILL.md). Respect the user's latest edited `.blend` and original manual or photo. Verify scan shape and the actual connection before using scanner axes or filenames as evidence. Use a separate working save to preserve the user's reviewed file. Check anatomical pose independently of geometry integrity.
+Use ONLY source scanned parts; never create, delete, remesh, deform, decimate, join, Boolean, apply scale, mirror, edit vertices, or modify original STL bytes. Every assembly movement is an object-level **proper rotation + translation only**. Source meshes remain separate; a print-fused version would be a different, explicitly approved workflow. Respect user's latest edited `.blend` and original manual/photo. Never replace the original with an older agent draft. Verify scan shape and actual connection before pose changes; scanner axes and filenames cannot determine anatomy. Maintain back-up and versioned, no-overwrite `.blend` results. Do not treat a PASS on geometry as an anatomically correct pose.
 
 ## High-speed pipeline
 

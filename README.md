@@ -1,11 +1,10 @@
 # Codex Skills Beta
 
-Reusable Codex skills for assembling scanned tabletop miniatures in Blender. The repository includes standalone instructions and the **Miniature Rigid Assembler** plugin, which bundles the skills with a local Blender server.
+Reusable Codex skills for assembling scanned tabletop miniatures in Blender. The **Miniature Rigid Assembler** plugin bundles all six skills with a local Blender server. Its `skills/` folder is the source for the skill definitions in this repository.
 
 ## Get started
 
 - **Use the full plugin** for fitting parts, rendering comparison views, and preparing print files. Follow the [plugin setup guide](plugins/miniature-rigid-assembler/README.md) to connect Codex to your local Python and Blender installations.
-- **Use the standalone skills** for reference planning, joint fitting, and assembly review. Copy the three folders under [`skills/`](skills/) together into your project's `.agents/skills/` directory so their cross-links work. Tasks that call Blender tools need the server from the plugin.
 
 ## What the plugin covers
 
@@ -20,4 +19,4 @@ Reusable Codex skills for assembling scanned tabletop miniatures in Blender. The
 
 ## Comparing a pose with the manual
 
-Use the [manual photo angle guide](skills/miniature-reference-planning/references/photo-angle-matching.md) to match the camera using fixed body landmarks. Compare the projected tip height and grip-to-tip angle, then check roll, joint seating, and clearance from a second view. When a pose changes, regenerate and verify the corresponding STL and render.
+Use the [manual photo angle guide](plugins/miniature-rigid-assembler/skills/miniature-reference-planning/references/photo-angle-matching.md) to match the camera using fixed body landmarks. Compare the projected tip height and grip-to-tip angle, then check roll, joint seating, and clearance from a second view. When a pose changes, regenerate and verify the corresponding STL and render.

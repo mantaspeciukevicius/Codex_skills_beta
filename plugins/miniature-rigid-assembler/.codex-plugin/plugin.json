@@ -15,7 +15,7 @@
     ]
   },
   "name": "miniature-rigid-assembler",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "description": "Rigid-only Blender assembly of scanned tabletop miniatures with manual-first joint planning, candidate fitting, visual sheets, guarded saves and low-token review.",
   "author": {
     "name": "Mantas Test"
