@@ -18,3 +18,5 @@ For a readable manual matching an unchanged scanned kit, use direct verified pos
 Do not claim automatic manual image parsing by the Blender MCP tools: visual interpretation belongs to the agent with supplied images/manual. Numerical axis checks are only as correct as explicit constraints extracted from verified references.
 
 For angle-sensitive poses, follow [camera and landmark matching](references/photo-angle-matching.md) before deriving the pose from the manual.
+
+For a multi-variant review, track each manual panel and record which saved poses changed. A discrepancy remains open until the corrected Blender pose and its print and render derivatives pass verification.
