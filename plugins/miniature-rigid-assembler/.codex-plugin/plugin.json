@@ -1,0 +1,33 @@
+{
+  "interface": {
+    "displayName": "Miniature Rigid Assembler",
+    "shortDescription": "Assemble scanned Blender parts",
+    "longDescription": "Guided assembly of scanned miniature parts using rigid translations and rotations only. Includes a local Blender tool server for inspecting, assembling, validating original meshes and rendering multiple review angles. Needs Blender and Python on the host to run the local tools.",
+    "developerName": "Mantas Test",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive"
+    ],
+    "defaultPrompt": [
+      "Assemble my scanned miniature parts in Blender. Preserve original geometry and scale; render and review before delivering.",
+      "Audit this Blender assembly for moved or deformed meshes, disconnected body parts and incorrect orientations.",
+      "Show front, back, side and three-quarter renders of my current miniature assembly."
+    ]
+  },
+  "name": "miniature-rigid-assembler",
+  "version": "0.3.3",
+  "description": "Rigid-only Blender assembly of scanned tabletop miniatures with manual-first joint planning, candidate fitting, visual sheets, guarded saves and low-token review.",
+  "author": {
+    "name": "Mantas Test"
+  },
+  "keywords": [
+    "blender",
+    "scanned miniatures",
+    "rigid assembly",
+    "STL",
+    "3D printing",
+    "mesh integrity"
+  ],
+  "skills": "./skills",
+  "mcpServers": "./.mcp.json"
+}

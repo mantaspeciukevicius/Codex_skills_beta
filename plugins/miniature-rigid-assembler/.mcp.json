@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "blender-mini-assembler": {
+      "type": "stdio",
+      "command": "python",
+      "args": [
+        "${PLUGIN_ROOT}/server/v3_mcp_server.py"
+      ],
+      "env": {},
+      "cwd": "${PLUGIN_ROOT}"
+    }
+  }
+}
